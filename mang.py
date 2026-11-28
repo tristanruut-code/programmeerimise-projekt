@@ -3,6 +3,7 @@ import pygame
 from mängija.skript.mängija import Fyysika, Mangija
 from koodifailid.kommud import lae_pilt, lae_pildid, Animatsioon
 from koodifailid.ruudukaart import  Ruudukaart
+from koodifailid.parallaks import ParallaksKiht
 
 class Mang:
     def __init__(self):
@@ -13,7 +14,7 @@ class Mang:
         self.ekraan = pygame.display.set_mode((640*2, 360*2))
         self.kuva = pygame.Surface((320, 180))
         self.kell = pygame.time.Clock()
-        self.liikumine = [False, False] 
+        self.liikumine = [False, False]
 
         self.varad = {
             #"dekoratsioonid": lae_pildid("tee_piltideni") # dekoratsioonide jaoks
@@ -30,15 +31,9 @@ class Mang:
             "mangija/kõndimine": Animatsioon(lae_pildid("mängija/vara/kõndimine"), pilt_kestus=6),
             "mangija/jooksmine": Animatsioon(lae_pildid("mängija/vara/jooksmine"), pilt_kestus=4),
             "mangija/hüppamine": Animatsioon(lae_pildid("mängija/vara/hüppamine"), pilt_kestus=10),
-            "mangija/palvetamine": Animatsioon(
-                [lae_pilt(f"mängija/vara/palvetamine/praying{i}.png") for i in range(1, 15)],
-                pilt_kestus=6,
-                loop=False,
-            ),
 
         }
 
-        self.ruudu_kaart = Ruudukaart(self, ruudu_suurus=16)
         self.mangija = Mangija(self, (96, 32), (16, 32))
 
         self.ruudu_kaart = Ruudukaart(self, ruudu_suurus=16)
@@ -48,6 +43,13 @@ class Mang:
             pass
 
         self.kerimine = [0, 0]
+
+        self.taust = [
+            ParallaksKiht(lae_pilt("keskkond/taust/tagumine.png"), 0.15, 0.05, alus_y=-150),
+            ParallaksKiht(lae_pilt("keskkond/taust/keskmine.png"), 0.4, 0.15, alus_y=-150),
+            ParallaksKiht(lae_pilt("keskkond/taust/eesmine.png"), 0.7, 0.3, alus_y=-140),
+        ]
+
     
     def kaivita(self):
         while True:
@@ -62,8 +64,6 @@ class Mang:
                         self.liikumine[1] = True
                     if sundmus.key == pygame.K_w:
                         self.mangija.kiirus[1] = -3.5
-                    if sundmus.key == pygame.K_m:
-                        self.mangija.meditatsioon = True
                 if sundmus.type == pygame.KEYUP:
                     if sundmus.key == pygame.K_a:
                         self.liikumine[0] = False
@@ -71,16 +71,17 @@ class Mang:
                         self.liikumine[1] = False
             
             # Aseta renderimis jerjekorras asjad, taust koige enne ja asjad selle peale, jne.
-            self.kuva.fill((50, 58, 94))
-            self.kuva.fill((135, 206, 250))
-            self.ruudu_kaart.render(self.kuva, nihe=self.kerimine)
-
             self.kerimine[0] += (self.mangija.rect().centerx - self.kuva.get_width() / 2 - self.kerimine[0]) / 30
             self.kerimine[1] += (self.mangija.rect().centery - self.kuva.get_height() / 2 - self.kerimine[1]) / 30
+            render_nihe = (int(self.kerimine[0]), int(self.kerimine[1]))
+
+            self.kuva.fill((50, 58, 94))
+            for kiht in self.taust:
+                kiht.render(self.kuva, render_nihe)
+            self.ruudu_kaart.render(self.kuva, nihe=self.kerimine)
 
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))
             self.mangija.esitus(self.kuva, nihe=self.kerimine)
-            
 
             self.ekraan.blit(pygame.transform.scale(self.kuva, self.ekraan.get_size()), (0, 0))
             pygame.display.update()
