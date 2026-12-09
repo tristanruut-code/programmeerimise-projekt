@@ -51,7 +51,10 @@ class Mang:
             ParallaksKiht(lae_pilt("keskkond/taust/eesmine.png"), 0.7, 0.3, alus_y=-140),
         ]
 
-    
+        self.udu = pygame.Surface(self.kuva.get_size())
+        self.udu.fill((50, 58, 94))
+        self.udu.set_alpha(130)
+
     def kaivita(self):
         while True:
             for sundmus in pygame.event.get():
@@ -79,6 +82,7 @@ class Mang:
             self.kuva.fill((50, 58, 94))
             for kiht in self.taust:
                 kiht.render(self.kuva, render_nihe)
+            self.kuva.blit(self.udu, (0, 0))
             self.ruudu_kaart.render(self.kuva, nihe=self.kerimine)
 
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))
