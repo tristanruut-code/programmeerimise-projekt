@@ -31,10 +31,10 @@ class Mang:
             "mangija/kõndimine": Animatsioon(lae_pildid("mängija/vara/kõndimine"), pilt_kestus=6),
             "mangija/jooksmine": Animatsioon(lae_pildid("mängija/vara/jooksmine"), pilt_kestus=4),
             "mangija/hüppamine": Animatsioon(lae_pildid("mängija/vara/hüppamine"), pilt_kestus=10),
-
+            "nupud": lae_pildid("kasutajaliides/nupud"),
         }
 
-        self.mangija = Mangija(self, (96, 32), (16, 32))
+        self.mangija = Mangija(self, (131, 144), (16, 32))
 
         self.ruudu_kaart = Ruudukaart(self, ruudu_suurus=16)
         try:
