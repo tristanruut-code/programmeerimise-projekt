@@ -1,4 +1,5 @@
 import pygame
+from koodifailid import muusika
 from koodifailid import ruudukaart as ruudukaart
 
 HITBOX_X_OFFSET = 8
@@ -138,3 +139,8 @@ class Mangija(Fyysika):
             self.lisa_tegevus('palvetamine')
         else:
             self.lisa_tegevus('paigal_seisev')
+
+        muusika.sammud_heli(
+            self.kokkuporked['alla'] and liikumine[0] != 0,
+            self.liikumise_aeg >= self.KONDISE_KUNI_JOOKS,
+        )

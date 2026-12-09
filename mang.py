@@ -4,6 +4,7 @@ from mängija.skript.mängija import Fyysika, Mangija
 from koodifailid.kommud import lae_pilt, lae_pildid, Animatsioon
 from koodifailid.ruudukaart import  Ruudukaart
 from koodifailid.parallaks import ParallaksKiht
+import koodifailid.muusika
 
 class Mang:
     def __init__(self):
