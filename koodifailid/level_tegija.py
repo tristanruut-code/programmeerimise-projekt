@@ -23,6 +23,7 @@ class LevelTegija:
             "veetorn_fuusiline": lae_pildid("keskkond/propid/veetorn/fuusiline"),
             "propid": lae_pildid("keskkond/propid"),
             "tootorn_fuusiline": lae_pildid("keskkond/propid/fuusiline"),
+            "nupud": lae_pildid("kasutajaliides/nupud"),
         }
 
         self.liikumine = [False, False, False, False]
