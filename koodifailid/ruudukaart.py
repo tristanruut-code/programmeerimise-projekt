@@ -58,6 +58,14 @@ class Ruudukaart:
         self.ruudu_suurus = ruudu_suurus
         self.ruudu_kaart = {}
         self.vabad_ruudud = []
+        orb2_varad = self.mang.varad.get("orb2")
+        if isinstance(orb2_varad, Animatsioon):
+            orb2_pilt = orb2_varad.pildid[0]
+        elif orb2_varad:
+            orb2_pilt = orb2_varad[0]
+        else:
+            orb2_pilt = None
+        self.orb2_mask = pygame.mask.from_surface(orb2_pilt) if orb2_pilt else None
 
     def ruudud_umberringi(self, pos):
         ruudud = []
@@ -84,8 +92,57 @@ class Ruudukaart:
         ruudud = []
         for ruut in self.ruudud_umberringi(pos):
             if ruut["tuup"] in FUUSILISED_RUUDUD:
-                ruudud.append(pygame.Rect(ruut["pos"][0] * self.ruudu_suurus, ruut["pos"][1] * self.ruudu_suurus, self.ruudu_suurus, self.ruudu_suurus))
+                ruudud.append(
+                    pygame.Rect(
+                        ruut["pos"][0] * self.ruudu_suurus,
+                        ruut["pos"][1] * self.ruudu_suurus,
+                        self.ruudu_suurus,
+                        self.ruudu_suurus,
+                    )
+                )
         return ruudud
+
+    def orb2_kokkuporke_ruudud(self, entity_rect):
+        if self.orb2_mask is None:
+            return []
+
+        kontrolli_positsioonid = (
+            (entity_rect.left, entity_rect.top),
+            (entity_rect.right - 1, entity_rect.top),
+            (entity_rect.left, entity_rect.bottom - 1),
+            (entity_rect.right - 1, entity_rect.bottom - 1),
+        )
+        orb2_ruudud = {}
+        for pos in kontrolli_positsioonid:
+            for ruut in self.ruudud_umberringi(pos):
+                if ruut["tuup"] == "orb2":
+                    orb2_ruudud[tuple(ruut["pos"])] = ruut
+
+        entity_mask = pygame.Mask(entity_rect.size, fill=True)
+        kokkuporke_ruudud = []
+        for ruut in orb2_ruudud.values():
+            nihe = (
+                ruut["pos"][0] * self.ruudu_suurus - entity_rect.left,
+                ruut["pos"][1] * self.ruudu_suurus - entity_rect.top,
+            )
+            kattuvus = entity_mask.overlap_mask(self.orb2_mask, nihe)
+            for y in range(entity_rect.height):
+                for x in range(entity_rect.width):
+                    if kattuvus.get_at((x, y)):
+                        kokkuporke_ruudud.append(
+                            (
+                                tuple(ruut["pos"]),
+                                pygame.Rect(entity_rect.left + x, entity_rect.top + y, 1, 1),
+                            )
+                        )
+        return kokkuporke_ruudud
+
+    def eemalda_orb2(self, positsioonid):
+        for x, y in positsioonid:
+            asukoht = str(x) + ";" + str(y)
+            ruut = self.ruudu_kaart.get(asukoht)
+            if ruut and ruut["tuup"] == "orb2":
+                del self.ruudu_kaart[asukoht]
 
     def autopaigutamine(self):
         for ruut in self.ruudu_kaart.values():

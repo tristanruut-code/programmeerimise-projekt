@@ -24,7 +24,7 @@ class LevelTegija:
             "propid": lae_pildid("keskkond/propid"),
             "tootorn_fuusiline": lae_pildid("keskkond/propid/fuusiline"),
             "nupud": lae_pildid("kasutajaliides/nupud"),
-            "orbid": lae_pildid("keskkond/orbid"),
+            "orb2": lae_pildid("keskkond/orb2", preserve_alpha=True),
         }
 
         self.liikumine = [False, False, False, False]

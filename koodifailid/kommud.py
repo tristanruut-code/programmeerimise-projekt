@@ -1,17 +1,20 @@
 import os
 import pygame
 
-def lae_pilt(tee):
-    pilt = pygame.image.load(tee).convert()
+def lae_pilt(tee, preserve_alpha=False):
+    pilt = pygame.image.load(tee)
+    if preserve_alpha:
+        return pilt.convert_alpha()
+    pilt = pilt.convert()
     pilt.set_colorkey((0, 0, 0))
     return pilt
 
-def lae_pildid(tee):
+def lae_pildid(tee, preserve_alpha=False):
     pildid = []
     for pildi_nimi in sorted(os.listdir(tee)):
         taielik_tee = tee + "/" + pildi_nimi
         if os.path.isfile(taielik_tee):
-            pildid.append(lae_pilt(taielik_tee))
+            pildid.append(lae_pilt(taielik_tee, preserve_alpha))
     return pildid
 
 class Animatsioon:

@@ -37,8 +37,16 @@ class Mang:
                 pilt_kestus=6,
                 loop=False,
             ),
+            "mangija/soomine": Animatsioon(
+                [
+                    lae_pilt(f"mängija/vara/soomine/soomine{i}.png", preserve_alpha=True)
+                    for i in range(1, 33)
+                ],
+                pilt_kestus=4,
+                loop=False,
+            ),
             "nupud": lae_pildid("kasutajaliides/nupud"),
-            "orbid": Animatsioon(lae_pildid("keskkond/orbid"), pilt_kestus=6),
+            "orb2": Animatsioon(lae_pildid("keskkond/orb2", preserve_alpha=True), pilt_kestus=8),
         }
 
         self.mangija = Mangija(self, (131, 144), (16, 32))
@@ -68,12 +76,12 @@ class Mang:
                     pygame.quit()
                     sys.exit()
                 if sundmus.type == pygame.KEYDOWN:
-                    if sundmus.key == pygame.K_a:
-                        self.liikumine[0] = True
-                    if sundmus.key == pygame.K_d:
-                        self.liikumine[1] = True
-                    if self.mangija.kokkuporked['alla']:
-                        if sundmus.key == pygame.K_w:
+                    if not self.mangija.soomine_aktiivne:
+                        if sundmus.key == pygame.K_a:
+                            self.liikumine[0] = True
+                        if sundmus.key == pygame.K_d:
+                            self.liikumine[1] = True
+                        if self.mangija.kokkuporked['alla'] and sundmus.key == pygame.K_w:
                             self.mangija.kiirus[1] = -3.5
                     if sundmus.key == pygame.K_m:
                         self.mangija.meditatsioon = True
@@ -92,7 +100,7 @@ class Mang:
             for kiht in self.taust:
                 kiht.render(self.kuva, render_nihe)
             self.kuva.blit(self.udu, (0, 0))
-            self.varad["orbid"].update()
+            self.varad["orb2"].update()
             self.ruudu_kaart.render(self.kuva, nihe=self.kerimine)
 
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))
