@@ -2,7 +2,7 @@ import sys
 import pygame
 
 from kommud import lae_pildid
-from ruudukaart import  Ruudukaart
+from ruudukaart import Ruudukaart
 
 class LevelTegija:
     def __init__(self):

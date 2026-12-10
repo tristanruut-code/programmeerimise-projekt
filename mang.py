@@ -49,7 +49,7 @@ class Mang:
             "orb2": Animatsioon(lae_pildid("keskkond/orb2", preserve_alpha=True), pilt_kestus=8),
         }
 
-        self.mangija = Mangija(self, (131, 144), (16, 32))
+        self.mangija = Mangija(self, (131, 144), (16, 28))
 
         self.ruudu_kaart = Ruudukaart(self, ruudu_suurus=16)
         try:

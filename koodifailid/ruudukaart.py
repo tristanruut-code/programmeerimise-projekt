@@ -1,6 +1,10 @@
 import pygame
 import json
-from koodifailid.kommud import Animatsioon
+
+try:
+    from .kommud import Animatsioon
+except ImportError:
+    from kommud import Animatsioon
 
 # 3x3 komplekt: 00-08 rida-realt. Võti = millistel külgedel on sama tüüpi naaber.
 AUTO_TILE_ARV = 9
