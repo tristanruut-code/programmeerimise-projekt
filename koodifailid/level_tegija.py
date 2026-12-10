@@ -24,6 +24,7 @@ class LevelTegija:
             "propid": lae_pildid("keskkond/propid"),
             "tootorn_fuusiline": lae_pildid("keskkond/propid/fuusiline"),
             "nupud": lae_pildid("kasutajaliides/nupud"),
+            "orbid": lae_pildid("keskkond/orbid"),
         }
 
         self.liikumine = [False, False, False, False]
@@ -137,7 +138,7 @@ class LevelTegija:
                 if ruudu_koht in self.ruudu_kaart.ruudu_kaart:
                     del self.ruudu_kaart.ruudu_kaart[ruudu_koht]
                 for ruut in self.ruudu_kaart.vabad_ruudud.copy():
-                    ruudu_pilt = self.varad[ruut["tuup"], ruut["variant"]]
+                    ruudu_pilt = self.varad[ruut["tuup"]][ruut["variant"]]
                     ruudu_r = pygame.Rect(ruut["pos"][0] - self.kerimine[0], ruut["pos"][1] - self.kerimine[1], ruudu_pilt.get_width(), ruudu_pilt.get_height())
                     if ruudu_r.collidepoint(hpos):
                         self.ruudu_kaart.vabad_ruudud.remove(ruut)

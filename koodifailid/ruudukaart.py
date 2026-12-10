@@ -1,5 +1,6 @@
 import pygame
 import json
+from koodifailid.kommud import Animatsioon
 
 # 3x3 komplekt: 00-08 rida-realt. Võti = millistel külgedel on sama tüüpi naaber.
 AUTO_TILE_ARV = 9
@@ -104,10 +105,16 @@ class Ruudukaart:
 
             ruut["variant"] = variandi_fn(naabrid)
 
+    def _ruudu_pilt(self, ruut):
+        varad = self.mang.varad[ruut["tuup"]]
+        if isinstance(varad, Animatsioon):
+            return varad.pilt()
+        return varad[ruut["variant"]]
+
     def render(self, pind, nihe=(0, 0)):
         nihe_x, nihe_y = int(nihe[0]), int(nihe[1])
         for ruut in self.vabad_ruudud:
-            pind.blit(self.mang.varad[ruut["tuup"]][ruut["variant"]], (ruut["pos"][0] - nihe_x, ruut["pos"][1] - nihe_y))
+            pind.blit(self._ruudu_pilt(ruut), (ruut["pos"][0] - nihe_x, ruut["pos"][1] - nihe_y))
         
         for x in range(nihe_x // self.ruudu_suurus, (nihe_x + pind.get_width()) // self.ruudu_suurus + 1):
             for y in range(nihe_y // self.ruudu_suurus, (nihe_y + pind.get_height()) // self.ruudu_suurus + 1):
@@ -115,6 +122,6 @@ class Ruudukaart:
                 if asukoht in self.ruudu_kaart:
                     ruut = self.ruudu_kaart[asukoht]
                     pind.blit(
-                        self.mang.varad[ruut["tuup"]][ruut["variant"]],
+                        self._ruudu_pilt(ruut),
                         (ruut["pos"][0] * self.ruudu_suurus - nihe_x, ruut["pos"][1] * self.ruudu_suurus - nihe_y),
                     )

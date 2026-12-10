@@ -32,7 +32,13 @@ class Mang:
             "mangija/kõndimine": Animatsioon(lae_pildid("mängija/vara/kõndimine"), pilt_kestus=6),
             "mangija/jooksmine": Animatsioon(lae_pildid("mängija/vara/jooksmine"), pilt_kestus=4),
             "mangija/hüppamine": Animatsioon(lae_pildid("mängija/vara/hüppamine"), pilt_kestus=10),
+            "mangija/palvetamine": Animatsioon(
+                [lae_pilt(f"mängija/vara/palvetamine/praying{i}.png") for i in range(1, 15)],
+                pilt_kestus=6,
+                loop=False,
+            ),
             "nupud": lae_pildid("kasutajaliides/nupud"),
+            "orbid": Animatsioon(lae_pildid("keskkond/orbid"), pilt_kestus=6),
         }
 
         self.mangija = Mangija(self, (131, 144), (16, 32))
@@ -66,8 +72,11 @@ class Mang:
                         self.liikumine[0] = True
                     if sundmus.key == pygame.K_d:
                         self.liikumine[1] = True
-                    if sundmus.key == pygame.K_w:
-                        self.mangija.kiirus[1] = -3.5
+                    if self.mangija.kokkuporked['alla']:
+                        if sundmus.key == pygame.K_w:
+                            self.mangija.kiirus[1] = -3.5
+                    if sundmus.key == pygame.K_m:
+                        self.mangija.meditatsioon = True
                 if sundmus.type == pygame.KEYUP:
                     if sundmus.key == pygame.K_a:
                         self.liikumine[0] = False
@@ -83,6 +92,7 @@ class Mang:
             for kiht in self.taust:
                 kiht.render(self.kuva, render_nihe)
             self.kuva.blit(self.udu, (0, 0))
+            self.varad["orbid"].update()
             self.ruudu_kaart.render(self.kuva, nihe=self.kerimine)
 
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))
