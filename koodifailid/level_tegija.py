@@ -25,6 +25,8 @@ class LevelTegija:
             "tootorn_fuusiline": lae_pildid("keskkond/propid/fuusiline"),
             "nupud": lae_pildid("kasutajaliides/nupud"),
             "orb2": lae_pildid("keskkond/orb2", preserve_alpha=True),
+            "poosad": lae_pildid("keskkond/vegetatsioon/poosad"),
+            "puu": lae_pildid("keskkond/vegetatsioon/puu"),
         }
 
         self.liikumine = [False, False, False, False]

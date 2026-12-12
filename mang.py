@@ -6,6 +6,12 @@ from koodifailid.ruudukaart import  Ruudukaart
 from koodifailid.parallaks import ParallaksKiht
 import koodifailid.muusika
 
+UDU_ALGUS = pygame.Color(50, 58, 94)
+UDU_LOPP = pygame.Color(235, 150, 35)
+
+LEVEL_ALGUS = pygame.Vector2(131, 144)
+LEVEL_LOPP = pygame.Vector2(2989, -1036)
+
 class Mang:
     def __init__(self):
         pygame.init()
@@ -47,6 +53,8 @@ class Mang:
             ),
             "nupud": lae_pildid("kasutajaliides/nupud"),
             "orb2": Animatsioon(lae_pildid("keskkond/orb2", preserve_alpha=True), pilt_kestus=8),
+            "poosad": lae_pildid("keskkond/vegetatsioon/poosad"),
+            "puu": lae_pildid("keskkond/vegetatsioon/puu"),
         }
 
         self.mangija = Mangija(self, (131, 144), (16, 28))
@@ -99,16 +107,24 @@ class Mang:
             self.kuva.fill((50, 58, 94))
             for kiht in self.taust:
                 kiht.render(self.kuva, render_nihe)
+            self.uuenda_udu()
             self.kuva.blit(self.udu, (0, 0))
             self.varad["orb2"].update()
-            self.ruudu_kaart.render(self.kuva, nihe=self.kerimine)
+            self.ruudu_kaart.render(self.kuva, nihe=render_nihe)
 
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))
-            self.mangija.esitus(self.kuva, nihe=self.kerimine)
+            self.mangija.esitus(self.kuva, nihe=render_nihe)
 
             self.ekraan.blit(pygame.transform.scale(self.kuva, self.ekraan.get_size()), (0, 0))
             pygame.display.update()
             self.kell.tick(60)
+    
+    def uuenda_udu(self):
+        suund = LEVEL_LOPP - LEVEL_ALGUS
+        t = (pygame.Vector2(self.mangija.pos) - LEVEL_ALGUS).dot(suund) / suund.length_squared()
+        t = max(0.0, min(1.0, t))
+        self.udu.fill(UDU_ALGUS.lerp(UDU_LOPP, t))
+        self.udu.set_alpha(round(94 - 35 * t))
 
 
 Mang().kaivita()
