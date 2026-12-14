@@ -5,6 +5,7 @@ from koodifailid.kommud import lae_pilt, lae_pildid, Animatsioon
 from koodifailid.ruudukaart import  Ruudukaart
 from koodifailid.parallaks import ParallaksKiht
 import koodifailid.muusika
+import random
 
 UDU_ALGUS = pygame.Color(50, 58, 94)
 UDU_LOPP = pygame.Color(235, 150, 35)
@@ -81,6 +82,8 @@ class Mang:
         self.udu.fill((50, 58, 94))
         self.udu.set_alpha(130)
 
+        self.raputamine = 0 # Suurenda seda et screenshake toole hakkaks
+
     def kaivita(self):
         while True:
             for sundmus in pygame.event.get():
@@ -120,7 +123,13 @@ class Mang:
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))
             self.mangija.esitus(self.kuva, nihe=render_nihe)
 
-            self.ekraan.blit(pygame.transform.scale(self.kuva, self.ekraan.get_size()), (0, 0))
+            raputamis_nihe = (0, 0)
+            if self.raputamine > 0:
+                suurus = self.raputamine // 2 + 1
+                raputamis_nihe = (random.randint(-suurus, suurus), random.randint(-suurus, suurus))
+                self.raputamine -= 1
+                
+            self.ekraan.blit(pygame.transform.scale(self.kuva, self.ekraan.get_size()), raputamis_nihe)
             pygame.display.update()
             self.kell.tick(60)
     

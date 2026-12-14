@@ -44,6 +44,7 @@ class Fyysika:
         orb2_kokkuporked = self.mang.ruudu_kaart.orb2_kokkuporke_ruudud(entity_rect)
         self.orb2_puudutud.update(pos for pos, _ in orb2_kokkuporked)
         ruudud.extend(ruut for _, ruut in orb2_kokkuporked)
+
         return [ruut for ruut in ruudud if entity_rect.colliderect(ruut)]
 
     def update(self, liikumine=(0, 0)):
@@ -138,6 +139,7 @@ class Mangija(Fyysika):
         super().update(liikumine=(liikumine[0] * liikumiskiirus, liikumine[1]))
 
         if self.orb2_puudutud:
+            self.mang.raputamine = 30
             self.soomine_aktiivne = True
             self.lisa_tegevus('soomine')
             muusika.söömine_heli()
