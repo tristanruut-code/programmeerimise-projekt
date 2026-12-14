@@ -4,11 +4,20 @@ import wave
 
 pygame.mixer.init()
 
-pygame.mixer.music.load("heli/muusika/taustamuusika.mp3")
-pygame.mixer.music.set_volume(0.5)
-pygame.mixer.music.play(-1)
-
+pygame.mixer.set_num_channels(4)
 _SAMMUDE_KANAL = pygame.mixer.Channel(0)
+_TAUSTAMUUSIKA_KANAL = pygame.mixer.Channel(1)
+_TÄNAVAMUUSIKA_KANAL = pygame.mixer.Channel(2)
+_SÖÖMINE_KANAL = pygame.mixer.Channel(3)
+
+_TAUSTAMUUSIKA = pygame.mixer.Sound("heli/muusika/taustamuusika.mp3")
+_TÄNAVAMUUSIKA = pygame.mixer.Sound("heli/muusika/tänavamuusika.mp3")
+_SÖÖMINE_HELI = pygame.mixer.Sound("heli/muusika/söömine.mp3")
+
+_TAUSTAMUUSIKA_KANAL.set_volume(0.5)
+_TÄNAVAMUUSIKA_KANAL.set_volume(0.1)
+_TAUSTAMUUSIKA_KANAL.play(_TAUSTAMUUSIKA, loops=-1)
+_TÄNAVAMUUSIKA_KANAL.play(_TÄNAVAMUUSIKA, loops=-1)
 
 
 def lae_sammude_helid():
@@ -39,3 +48,7 @@ def sammud_heli(aktiivne, jookseb=False):
             _SAMMUDE_KANAL.play(heli, loops=-1)
     else:
         _SAMMUDE_KANAL.stop()
+
+
+def söömine_heli():
+    _SÖÖMINE_KANAL.play(_SÖÖMINE_HELI)

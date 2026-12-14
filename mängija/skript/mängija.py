@@ -140,6 +140,7 @@ class Mangija(Fyysika):
         if self.orb2_puudutud:
             self.soomine_aktiivne = True
             self.lisa_tegevus('soomine')
+            muusika.söömine_heli()
             self.mang.ruudu_kaart.eemalda_orb2(self.orb2_puudutud)
             self.mang.liikumine[:] = [False, False]
             self.kiirus[0] = 0
