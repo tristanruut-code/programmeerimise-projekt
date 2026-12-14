@@ -53,6 +53,10 @@ class Mang:
             ),
             "nupud": lae_pildid("kasutajaliides/nupud"),
             "orb2": Animatsioon(lae_pildid("keskkond/orb2", preserve_alpha=True), pilt_kestus=8),
+            "hõõguv": Animatsioon(
+                lae_pildid("keskkond/hõõguv", preserve_alpha=True),
+                pilt_kestus=5,
+            ),
             "poosad": lae_pildid("keskkond/vegetatsioon/poosad"),
             "puu": lae_pildid("keskkond/vegetatsioon/puu"),
         }
@@ -110,6 +114,7 @@ class Mang:
             self.uuenda_udu()
             self.kuva.blit(self.udu, (0, 0))
             self.varad["orb2"].update()
+            self.varad["hõõguv"].update()
             self.ruudu_kaart.render(self.kuva, nihe=render_nihe)
 
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))

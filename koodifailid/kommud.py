@@ -1,4 +1,5 @@
 import os
+import re
 import pygame
 
 def lae_pilt(tee, preserve_alpha=False):
@@ -11,7 +12,13 @@ def lae_pilt(tee, preserve_alpha=False):
 
 def lae_pildid(tee, preserve_alpha=False):
     pildid = []
-    for pildi_nimi in sorted(os.listdir(tee)):
+    for pildi_nimi in sorted(
+        os.listdir(tee),
+        key=lambda nimi: [
+            int(osa) if osa.isdigit() else osa.lower()
+            for osa in re.split(r"(\d+)", nimi)
+        ],
+    ):
         taielik_tee = tee + "/" + pildi_nimi
         if os.path.isfile(taielik_tee):
             pildid.append(lae_pilt(taielik_tee, preserve_alpha))
