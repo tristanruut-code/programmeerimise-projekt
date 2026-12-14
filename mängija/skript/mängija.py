@@ -109,6 +109,7 @@ class Mangija(Fyysika):
     KONDISE_KUNI_JOOKS = 20
     KONDI_KIIRUS = 1
     JOOKSMISE_KIIRUS = 2
+    COYOTE_AEG = 8
 
     def __init__(self, mang, pos, suurus):
         super().__init__(mang, "mangija", pos, suurus)
@@ -172,3 +173,8 @@ class Mangija(Fyysika):
             self.kokkuporked['alla'] and liikumine[0] != 0,
             self.liikumise_aeg >= self.KONDISE_KUNI_JOOKS,
         )
+
+    def huppa(self):
+        if self.ohu_aeg <= self.COYOTE_AEG:
+            self.kiirus[1] = -3.5
+            self.ohu_aeg = self.COYOTE_AEG + 1
