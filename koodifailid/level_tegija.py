@@ -1,7 +1,7 @@
 import sys
 import pygame
 
-from kommud import lae_pildid
+from kommud import Animatsioon, lae_pildid
 from ruudukaart import Ruudukaart
 
 class LevelTegija:
@@ -25,6 +25,10 @@ class LevelTegija:
             "tootorn_fuusiline": lae_pildid("keskkond/propid/fuusiline"),
             "nupud": lae_pildid("kasutajaliides/nupud"),
             "orb2": lae_pildid("keskkond/orb2", preserve_alpha=True),
+            "hõõguv": Animatsioon(
+                lae_pildid("keskkond/hõõguv", preserve_alpha=True),
+                pilt_kestus=5,
+            ),
             "poosad": lae_pildid("keskkond/vegetatsioon/poosad"),
             "puu": lae_pildid("keskkond/vegetatsioon/puu"),
         }
@@ -49,6 +53,18 @@ class LevelTegija:
         self.shift = False
         self.ruudustikus = True
 
+    def _variantide_arv(self, tuup):
+        varad = self.varad[tuup]
+        if isinstance(varad, Animatsioon):
+            return 1
+        return len(varad)
+
+    def _ruudu_pilt(self, tuup, variant=0):
+        varad = self.varad[tuup]
+        if isinstance(varad, Animatsioon):
+            return varad.pilt()
+        return varad[variant]
+
     def kaivita(self):
         while True:
             for sundmus in pygame.event.get():
@@ -64,9 +80,9 @@ class LevelTegija:
                         self.right_clicking = True
                     if self.shift:
                         if sundmus.button == 4:
-                            self.ruudu_variant = (self.ruudu_variant - 1) % len(self.varad[self.ruudu_list[self.ruudu_grupp]])
+                            self.ruudu_variant = (self.ruudu_variant - 1) % self._variantide_arv(self.ruudu_list[self.ruudu_grupp])
                         if sundmus.button == 5:
-                            self.ruudu_variant = (self.ruudu_variant + 1) % len(self.varad[self.ruudu_list[self.ruudu_grupp]])
+                            self.ruudu_variant = (self.ruudu_variant + 1) % self._variantide_arv(self.ruudu_list[self.ruudu_grupp])
                     else:
                         if sundmus.button == 4:
                             self.ruudu_grupp = (self.ruudu_grupp - 1) % len(self.ruudu_list)
@@ -112,13 +128,20 @@ class LevelTegija:
             # Aseta renderimis jerjekorras asjad, taust koige enne ja asjad selle peale, jne.
             self.kuva.fill((255, 255, 255))
 
+            for varad in self.varad.values():
+                if isinstance(varad, Animatsioon):
+                    varad.update()
+
             self.kerimine[0] += (self.liikumine[1] - self.liikumine[0]) * 6
             self.kerimine[1] += (self.liikumine[3] - self.liikumine[2]) * 6
             render_kerimine = (int(self.kerimine[0]), int(self.kerimine[1]))
 
             self.ruudu_kaart.render(self.kuva, nihe=self.kerimine)
 
-            praegune_ruudu_pilt = self.varad[self.ruudu_list[self.ruudu_grupp]][self.ruudu_variant].copy()
+            praegune_ruudu_pilt = self._ruudu_pilt(
+                self.ruudu_list[self.ruudu_grupp],
+                self.ruudu_variant,
+            ).copy()
             praegune_ruudu_pilt.set_alpha(200)
 
             hpos = pygame.mouse.get_pos()
@@ -140,7 +163,7 @@ class LevelTegija:
                 if ruudu_koht in self.ruudu_kaart.ruudu_kaart:
                     del self.ruudu_kaart.ruudu_kaart[ruudu_koht]
                 for ruut in self.ruudu_kaart.vabad_ruudud.copy():
-                    ruudu_pilt = self.varad[ruut["tuup"]][ruut["variant"]]
+                    ruudu_pilt = self._ruudu_pilt(ruut["tuup"], ruut["variant"])
                     ruudu_r = pygame.Rect(ruut["pos"][0] - self.kerimine[0], ruut["pos"][1] - self.kerimine[1], ruudu_pilt.get_width(), ruudu_pilt.get_height())
                     if ruudu_r.collidepoint(hpos):
                         self.ruudu_kaart.vabad_ruudud.remove(ruut)
