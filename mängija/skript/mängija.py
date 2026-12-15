@@ -174,8 +174,8 @@ class Mangija(Fyysika):
             self.liikumise_aeg >= self.KONDISE_KUNI_JOOKS,
         )
 
-    def seisab_hõõguval(self):
-        return self.mang.ruudu_kaart.hõõguv_alusel(self.rect())
+    def hõõguva_ees(self):
+        return self.mang.ruudu_kaart.hõõguv_ees(self.rect())
 
     def huppa(self):
         if self.ohu_aeg <= self.COYOTE_AEG:
