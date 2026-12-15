@@ -96,8 +96,8 @@ class Mang:
                             self.liikumine[0] = True
                         if sundmus.key == pygame.K_d:
                             self.liikumine[1] = True
-                        if self.mangija.kokkuporked['alla'] and sundmus.key == pygame.K_w:
-                            self.mangija.kiirus[1] = -3.5
+                        if sundmus.key == pygame.K_w:
+                            self.mangija.huppa()
                     if (
                         sundmus.key == pygame.K_m
                         and self.mangija.seisab_hõõguval()
