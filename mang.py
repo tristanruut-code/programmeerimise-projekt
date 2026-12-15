@@ -98,7 +98,10 @@ class Mang:
                             self.liikumine[1] = True
                         if self.mangija.kokkuporked['alla'] and sundmus.key == pygame.K_w:
                             self.mangija.kiirus[1] = -3.5
-                    if sundmus.key == pygame.K_m:
+                    if (
+                        sundmus.key == pygame.K_m
+                        and self.mangija.seisab_hõõguval()
+                    ):
                         self.mangija.meditatsioon = True
                 if sundmus.type == pygame.KEYUP:
                     if sundmus.key == pygame.K_a:

@@ -106,6 +106,29 @@ class Ruudukaart:
                 )
         return ruudud
 
+    def hõõguv_alusel(self, entity_rect):
+        kontrolli_positsioonid = (
+            (entity_rect.left, entity_rect.bottom - 1),
+            (entity_rect.right - 1, entity_rect.bottom - 1),
+        )
+        for pos in kontrolli_positsioonid:
+            for ruut in self.ruudud_umberringi(pos):
+                if ruut["tuup"] != "hõõguv":
+                    continue
+                ruudu_rect = pygame.Rect(
+                    ruut["pos"][0] * self.ruudu_suurus,
+                    ruut["pos"][1] * self.ruudu_suurus,
+                    self.ruudu_suurus,
+                    self.ruudu_suurus,
+                )
+                if (
+                    ruudu_rect.top == entity_rect.bottom
+                    and entity_rect.right > ruudu_rect.left
+                    and entity_rect.left < ruudu_rect.right
+                ):
+                    return True
+        return False
+
     def orb2_kokkuporke_ruudud(self, entity_rect):
         if self.orb2_mask is None:
             return []

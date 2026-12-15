@@ -172,3 +172,6 @@ class Mangija(Fyysika):
             self.kokkuporked['alla'] and liikumine[0] != 0,
             self.liikumise_aeg >= self.KONDISE_KUNI_JOOKS,
         )
+
+    def seisab_hõõguval(self):
+        return self.mang.ruudu_kaart.hõõguv_alusel(self.rect())
