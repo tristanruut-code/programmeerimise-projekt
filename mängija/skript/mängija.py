@@ -110,6 +110,9 @@ class Mangija(Fyysika):
     KONDI_KIIRUS = 1
     JOOKSMISE_KIIRUS = 2
     COYOTE_AEG = 8
+    ORB_HAJUMINE = 20 # fade kaadrites
+    ORB_NAHTAV = 120 # 2 sek (60fps)
+    ORB_KORGUS = 2 # pikslites
 
     def __init__(self, mang, pos, suurus):
         super().__init__(mang, "mangija", pos, suurus)
@@ -117,6 +120,8 @@ class Mangija(Fyysika):
         self.liikumise_aeg = 0
         self.meditatsioon = False
         self.soomine_aktiivne = False
+        self.soodud_kogus = 0
+        self.orb_timer = 0
 
     def update(self, liikumine=(0, 0)):
         if self.soomine_aktiivne:
@@ -151,6 +156,8 @@ class Mangija(Fyysika):
             self.liikumise_aeg = 0
             self.meditatsioon = False
             muusika.sammud_heli(False, False)
+            self.soodud_kogus += 1
+            self.orb_timer = 160
             return
 
         self.ohu_aeg += 1
@@ -178,3 +185,13 @@ class Mangija(Fyysika):
         if self.ohu_aeg <= self.COYOTE_AEG:
             self.kiirus[1] = -3.5
             self.ohu_aeg = self.COYOTE_AEG + 1
+
+    def esitus(self, pind, nihe=(0, 0)):
+        super().esitus(pind, nihe)
+
+        if self.orb_timer > 0:
+            self.orb_timer -= 1
+            pilt = self.mang.varad["orbi_punktid"][self.soodud_kogus - 1].copy()
+            pilt.set_alpha(min(255, (160 - self.orb_timer) * 13, self.orb_timer * 13))
+            pos = (self.rect().centerx - nihe[0], self.pos[1] - nihe[1] - 8)
+            pind.blit(pilt, pilt.get_rect(center=pos))

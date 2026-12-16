@@ -60,6 +60,7 @@ class Mang:
             ),
             "poosad": lae_pildid("keskkond/vegetatsioon/poosad"),
             "puu": lae_pildid("keskkond/vegetatsioon/puu"),
+            "orbi_punktid": lae_pildid("mängija/vara/orbi_punktid"),
         }
 
         self.mangija = Mangija(self, (131, 144), (16, 28))
