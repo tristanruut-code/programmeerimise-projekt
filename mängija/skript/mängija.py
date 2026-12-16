@@ -146,15 +146,15 @@ class Mangija(Fyysika):
                 self.lopu_viivitus -= 1
                 self.lisa_tegevus('palvetamine')
                 self.animatsioon.update()
-            elif not self.lopp_animatsiooni_aktiivne:
-                self.lopp_animatsiooni_aktiivne = True
-                self.lisa_tegevus('lõpp')
-                self.mang.raputamine = self.RAPUTAMISE_AEG
-            else:
+            elif self.lopp_animatsiooni_aktiivne:
                 self.animatsioon.update()
                 if self.animatsioon.done:
                     self.lopp_animatsiooni_aktiivne = False
                     self.mang.lopp_raputamise_aeg = self.mang.LOPU_RAPUTAMISE_AEG
+            elif self.mang.lopp_raputamise_aeg is None:
+                self.lopp_animatsiooni_aktiivne = True
+                self.lisa_tegevus('lõpp')
+                self.mang.raputamine = self.RAPUTAMISE_AEG
             muusika.sammud_heli(False, False)
             return
 

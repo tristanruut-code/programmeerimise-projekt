@@ -14,8 +14,8 @@ LEVEL_ALGUS = pygame.Vector2(131, 144)
 LEVEL_LOPP = pygame.Vector2(2989, -1036)
 
 class Mang:
-    LOPU_RAPUTAMISE_AEG = 35 * 60
-    LOPU_MUSTAKS_HAJUMISE_AEG = 5 * 60
+    LOPU_RAPUTAMISE_AEG = 3 * 60
+    LOPU_MUSTAKS_HAJUMISE_AEG = 2 * 60
 
     def __init__(self):
         pygame.init()
@@ -131,8 +131,8 @@ class Mang:
                         self.raputamine = 0
                 else:
                     self.lopp_hajumise_aeg = min(
-                    self.lopp_hajumise_aeg + 1,
-                    self.LOPU_MUSTAKS_HAJUMISE_AEG,
+                        self.lopp_hajumise_aeg + 1,
+                        self.LOPU_MUSTAKS_HAJUMISE_AEG,
                     )
             
             # Aseta renderimis jerjekorras asjad, taust koige enne ja asjad selle peale, jne.
@@ -164,7 +164,8 @@ class Mang:
                 suurus = self.raputamine // 2 + 1
                 raputamis_nihe = (random.randint(-suurus, suurus), random.randint(-suurus, suurus))
                 self.raputamine -= 1
-                
+            
+            self.ekraan.fill((0, 0, 0))
             self.ekraan.blit(pygame.transform.scale(self.kuva, self.ekraan.get_size()), raputamis_nihe)
             if self.lopp_hajumise_aeg > 0:
                 self.mustakiht.set_alpha(
