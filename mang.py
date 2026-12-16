@@ -99,7 +99,10 @@ class Mang:
                             self.liikumine[1] = True
                         if sundmus.key == pygame.K_w:
                             self.mangija.huppa()
-                    if sundmus.key == pygame.K_m:
+                    if (
+                        sundmus.key == pygame.K_m
+                        and self.mangija.hõõguva_ees()
+                    ):
                         self.mangija.meditatsioon = True
                 if sundmus.type == pygame.KEYUP:
                     if sundmus.key == pygame.K_a:

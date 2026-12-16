@@ -181,6 +181,9 @@ class Mangija(Fyysika):
             self.liikumise_aeg >= self.KONDISE_KUNI_JOOKS,
         )
 
+    def hõõguva_ees(self):
+        return self.mang.ruudu_kaart.hõõguv_ees(self.rect())
+
     def huppa(self):
         if self.ohu_aeg <= self.COYOTE_AEG:
             self.kiirus[1] = -3.5
