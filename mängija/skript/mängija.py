@@ -113,6 +113,9 @@ class Mangija(Fyysika):
     ORB_HAJUMINE = 20 # fade kaadrites
     ORB_NAHTAV = 120 # 2 sek (60fps)
     ORB_KORGUS = 2 # pikslites
+    LOPU_ORBI_KOGUS = 7
+    LOPU_VIIVITUS = 3 * 60
+    RAPUTAMISE_AEG = 30
 
     def __init__(self, mang, pos, suurus):
         super().__init__(mang, "mangija", pos, suurus)
@@ -122,8 +125,39 @@ class Mangija(Fyysika):
         self.soomine_aktiivne = False
         self.soodud_kogus = 0
         self.orb_timer = 0
+        self.lopp_aktiveeritud = False
+        self.lopu_viivitus = 0
+        self.lopp_animatsiooni_aktiivne = False
+
+    def alusta_lopp(self):
+        if self.soodud_kogus < self.LOPU_ORBI_KOGUS or self.lopp_aktiveeritud:
+            return
+
+        self.lopp_aktiveeritud = True
+        self.lopu_viivitus = self.LOPU_VIIVITUS
+        self.meditatsioon = True
+        self.mang.liikumine[:] = [False, False]
+        self.kiirus[:] = [0, 0]
+        self.liikumise_aeg = 0
 
     def update(self, liikumine=(0, 0)):
+        if self.lopp_aktiveeritud:
+            if self.lopu_viivitus > 0:
+                self.lopu_viivitus -= 1
+                self.lisa_tegevus('palvetamine')
+                self.animatsioon.update()
+            elif not self.lopp_animatsiooni_aktiivne:
+                self.lopp_animatsiooni_aktiivne = True
+                self.lisa_tegevus('lõpp')
+                self.mang.raputamine = self.RAPUTAMISE_AEG
+            else:
+                self.animatsioon.update()
+                if self.animatsioon.done:
+                    self.lopp_animatsiooni_aktiivne = False
+                    self.mang.lopp_raputamise_aeg = self.mang.LOPU_RAPUTAMISE_AEG
+            muusika.sammud_heli(False, False)
+            return
+
         if self.soomine_aktiivne:
             self.animatsioon.update()
             if self.animatsioon.done:
@@ -145,7 +179,7 @@ class Mangija(Fyysika):
         super().update(liikumine=(liikumine[0] * liikumiskiirus, liikumine[1]))
 
         if self.orb2_puudutud:
-            self.mang.raputamine = 30
+            self.mang.raputamine = self.RAPUTAMISE_AEG
             self.soomine_aktiivne = True
             self.lisa_tegevus('soomine')
             muusika.söömine_heli()

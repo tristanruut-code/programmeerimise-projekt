@@ -14,15 +14,22 @@ LEVEL_ALGUS = pygame.Vector2(131, 144)
 LEVEL_LOPP = pygame.Vector2(2989, -1036)
 
 class Mang:
+    LOPU_RAPUTAMISE_AEG = 35 * 60
+    LOPU_MUSTAKS_HAJUMISE_AEG = 5 * 60
+
     def __init__(self):
         pygame.init()
 
         pygame.display.set_caption("Mäng")
 
         self.ekraan = pygame.display.set_mode((640*2, 360*2))
+        self.mustakiht = pygame.Surface(self.ekraan.get_size())
+        self.mustakiht.fill((0, 0, 0))
         self.kuva = pygame.Surface((320, 180))
         self.kell = pygame.time.Clock()
         self.liikumine = [False, False]
+        self.lopp_raputamise_aeg = None
+        self.lopp_hajumise_aeg = 0
 
         self.varad = {
             #"dekoratsioonid": lae_pildid("tee_piltideni") # dekoratsioonide jaoks
@@ -42,6 +49,11 @@ class Mang:
             "mangija/palvetamine": Animatsioon(
                 [lae_pilt(f"mängija/vara/palvetamine/praying{i}.png") for i in range(1, 15)],
                 pilt_kestus=6,
+                loop=False,
+            ),
+            "mangija/lõpp": Animatsioon(
+                lae_pildid("mängija/vara/lõpp"),
+                pilt_kestus=4,
                 loop=False,
             ),
             "mangija/soomine": Animatsioon(
@@ -92,7 +104,7 @@ class Mang:
                     pygame.quit()
                     sys.exit()
                 if sundmus.type == pygame.KEYDOWN:
-                    if not self.mangija.soomine_aktiivne:
+                    if not self.mangija.lopp_aktiveeritud and not self.mangija.soomine_aktiivne:
                         if sundmus.key == pygame.K_a:
                             self.liikumine[0] = True
                         if sundmus.key == pygame.K_d:
@@ -102,13 +114,26 @@ class Mang:
                     if (
                         sundmus.key == pygame.K_m
                         and self.mangija.hõõguva_ees()
+                        and self.mangija.soodud_kogus >= self.mangija.LOPU_ORBI_KOGUS
+                        and not self.mangija.soomine_aktiivne
                     ):
-                        self.mangija.meditatsioon = True
+                        self.mangija.alusta_lopp()
                 if sundmus.type == pygame.KEYUP:
                     if sundmus.key == pygame.K_a:
                         self.liikumine[0] = False
                     if sundmus.key == pygame.K_d:
                         self.liikumine[1] = False
+
+            if self.lopp_raputamise_aeg is not None:
+                if self.lopp_raputamise_aeg > 0:
+                    self.lopp_raputamise_aeg -= 1
+                    if self.lopp_raputamise_aeg == 0:
+                        self.raputamine = 0
+                else:
+                    self.lopp_hajumise_aeg = min(
+                    self.lopp_hajumise_aeg + 1,
+                    self.LOPU_MUSTAKS_HAJUMISE_AEG,
+                    )
             
             # Aseta renderimis jerjekorras asjad, taust koige enne ja asjad selle peale, jne.
             self.kerimine[0] += (self.mangija.rect().centerx - self.kuva.get_width() / 2 - self.kerimine[0]) / 30
@@ -127,6 +152,13 @@ class Mang:
             self.mangija.update((self.liikumine[1] - self.liikumine[0], 0))
             self.mangija.esitus(self.kuva, nihe=render_nihe)
 
+            if (
+                self.mangija.lopp_animatsiooni_aktiivne
+                or self.lopp_raputamise_aeg is not None
+                and self.lopp_raputamise_aeg > 0
+            ) and self.raputamine <= 0:
+                self.raputamine = self.mangija.RAPUTAMISE_AEG
+
             raputamis_nihe = (0, 0)
             if self.raputamine > 0:
                 suurus = self.raputamine // 2 + 1
@@ -134,6 +166,11 @@ class Mang:
                 self.raputamine -= 1
                 
             self.ekraan.blit(pygame.transform.scale(self.kuva, self.ekraan.get_size()), raputamis_nihe)
+            if self.lopp_hajumise_aeg > 0:
+                self.mustakiht.set_alpha(
+                    round(255 * self.lopp_hajumise_aeg / self.LOPU_MUSTAKS_HAJUMISE_AEG)
+                )
+                self.ekraan.blit(self.mustakiht, (0, 0))
             pygame.display.update()
             self.kell.tick(60)
     
